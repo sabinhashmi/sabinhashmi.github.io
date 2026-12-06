@@ -1,52 +1,234 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Sabin Hashmi — Physics PhD & ML Engineer Portfolio. Exploring the intersection of physics, machine learning, and high-performance computing.">
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sabinhashmi.com/">
-  <meta property="og:title" content="Sabin Hashmi — Physics PhD & ML Engineer Portfolio">
-  <meta property="og:description" content="Physics PhD & ML Engineer. Expert in numerical simulations, deep learning, and scalable AI architectures.">
-  <meta property="og:image" content="https://sabinhashmi.com/icons/Icon-512.png">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://sabinhashmi.com/">
-  <meta property="twitter:title" content="Sabin Hashmi — Physics PhD & ML Engineer Portfolio">
-  <meta property="twitter:description" content="Physics PhD & ML Engineer. Expert in numerical simulations, deep learning, and scalable AI architectures.">
-  <meta property="twitter:image" content="https://sabinhashmi.com/icons/Icon-512.png">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Sabin Hashmi">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Sabin Hashmi — Physics PhD & ML Engineer</title>
-  <link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabin Hashmi · ML scientist, researcher &amp; engineer</title>
+<meta name="description" content="Sabin Hashmi, particle physicist working in machine learning. Real-time ML for CERN's LHCb trigger and LLM inference optimisation at Huawei. Based in Kraków.">
+<meta name="author" content="Sabin Hashmi">
+<link rel="canonical" href="https://sabinhashmi.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Sabin Hashmi · ML scientist, researcher & engineer">
+<meta property="og:description" content="Sabin Hashmi, particle physicist working in machine learning. Real-time ML for CERN's LHCb trigger and LLM inference optimisation at Huawei. Based in Kraków.">
+<meta property="og:url" content="https://sabinhashmi.github.io/">
+<meta property="og:image" content="https://sabinhashmi.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+<script>
+  // Theme and motion flags before first paint: no flash of the wrong theme.
+  (function(){var d=document.documentElement;if(localStorage.getItem('theme')==='dark')d.dataset.theme='dark';d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm')})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Sabin Hashmi","honorificSuffix":"PhD","jobTitle":"Machine Learning Scientist","url":"https://sabinhashmi.github.io/","image":"https://sabinhashmi.github.io/assets/img/sabin.jpg","email":"mailto:sabinhashmi@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kraków","addressCountry":"PL"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"AGH University of Kraków"},{"@type":"CollegeOrUniversity","name":"Great Lakes Institute of Management"},{"@type":"CollegeOrUniversity","name":"Central University of Tamil Nadu"}],"award":"2025 Breakthrough Prize in Fundamental Physics (LHCb Collaboration)","knowsAbout":["Machine learning","LLM inference","Real-time ML","Particle physics"],"sameAs":["https://linkedin.com/in/sabinhashmi","https://github.com/sabinhashmi","https://orcid.org/0000-0003-2714-2706","https://scholar.google.com/citations?hl=en&user=v4P5j8gAAAAJ","https://www.kaggle.com/sabinhashmi/"]}
+</script>
+<script src="js/anim.js" defer></script>
+<script src="js/main.js" defer></script>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ explorer (desktop) / drawer (mobile) ============ -->
+<aside class="side" id="side" aria-label="Site navigation">
+  <a class="root" href="#index"><img src="assets/img/sabin.jpg" alt="" width="30" height="30"><span>~/sabin-hashmi<small>ML scientist · PhD</small></span></a>
+  <p class="lbl">Explorer</p>
+  <nav class="tree">
+    <a href="#index" data-file="index.md"><span class="ic">#</span>index.md</a>
+    <a href="#work" data-file="work/"><span class="ic">▸</span>work/</a>
+    <a href="#research" data-file="research/"><span class="ic">▸</span>research/</a>
+    <a href="#about" data-file="about.md"><span class="ic">#</span>about.md</a>
+    <a href="#contact" data-file="contact.md"><span class="ic">@</span>contact.md</a>
+    <a class="dl" href="assets/docs/sabin-hashmi-cv.pdf" download><span class="ic">↓</span>cv.pdf</a>
+  </nav>
+  <div class="grow"></div>
+  <div class="status"><span id="clock">Kraków</span><span><kbd>⌘K</kbd> <kbd>?</kbd></span></div>
+</aside>
+
+<!-- ============ mobile bar ============ -->
+<div class="mbar">
+  <a href="#index" class="mroot">~/sabin-hashmi</a>
+  <span class="mtools"><button class="btn" data-theme-toggle type="button" aria-label="Toggle dark mode">◐</button>
+  <button class="icon" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><span></span><span></span></button></span>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<main id="main">
+  <div class="crumb" aria-hidden="true">
+    <span class="path"><span>~/sabin-hashmi/</span><b id="crumb-file">index.md</b></span>
+    <span class="tools"><button class="btn" data-theme-toggle type="button">◐ theme</button><button class="btn" data-cmd type="button">⌘K</button></span>
+  </div>
+
+  <!-- ============ index.md ============ -->
+  <section id="index" class="hero" aria-label="Introduction">
+    <div class="hero-anim" data-anim="signal" aria-hidden="true"></div>
+    <div class="hero-in">
+      <p class="prompt"><span class="g">$</span> <span class="type">whoami</span></p>
+      <h1><span class="type">Sabin Hashmi</span><i class="us" aria-hidden="true"></i></h1>
+      <p class="roles seq">ML Scientist<span>·</span>Researcher<span>·</span>Engineer</p>
+      <p class="lede seq">Some of my favourite work so far has been at CERN's LHCb experiment, building models that decide which collisions to keep while the data is still pouring in. More recently, I've been making large language models answer faster.</p>
+      <p class="meta seq">PhD, particle physics · LLM inference optimisation · based in Kraków</p>
+      <div class="cta seq">
+        <a class="b b-ink" href="#work">See the work <span aria-hidden="true">↓</span></a>
+        <a class="b" href="assets/docs/sabin-hashmi-cv.pdf" download>Download CV</a>
+      </div>
+    </div>
+    <a class="hint" href="#work" aria-label="Scroll to work"><span>scroll</span><i aria-hidden="true"></i></a>
+    <dl class="stats seq">
+      <div><dt>LHCb trigger</dt><dd>ML running inside CERN's real-time selection</dd></div>
+      <div><dt>Particles <em>→</em> LLMs</dt><dd>the same speed problem, at two very different scales</dd></div>
+      <div><dt>Breakthrough Prize<em>2025</em></dt><dd>shared across the LHCb Collaboration</dd></div>
+      <div><dt>Teaching</dt><dd>from high school science to researchers</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============ work/ ============ -->
+  <section id="work" class="sec" aria-labelledby="work-h">
+    <header class="sh rv">
+      <p class="prompt"><span class="g">$</span> ls work/<span class="cur"></span></p>
+      <h2 id="work-h">Work</h2>
+      <p class="intro">Three jobs that look unrelated on paper. A particle detector, a bank and an AI team at Huawei. Different data every time, same questions.</p>
+    </header>
+
+    <article class="role" id="huawei">
+      <div class="role-txt rv">
+        <p class="n">01 / 03</p>
+        <div class="org"><span class="tile" style="--k:.82"><img src="assets/brand/huawei.png" alt="Huawei logo" width="256" height="161"></span><h3>Huawei</h3></div>
+        <p class="sub">Senior Algorithm Engineer · Warsaw · Dec 2025 – Mar 2026</p>
+        <p class="hook">Making long-context inference faster without losing quality.</p>
+        <p>Long prompts are slow because the model has to read all of it before it says anything. I worked on cutting that wait for large models, <b>and kept the answers just as good</b>.</p>
+        <p>Much of it was profiling. Where does the time go, where does the memory go, and how does that shift with model size and hardware? Once the numbers were in, the right trade-off was usually clear.</p>
+        <ul class="chips"><li>LLM inference</li><li>performance</li><li>benchmarking</li><li>Python</li></ul>
+      </div>
+      <figure class="role-anim rv" data-anim="llm" aria-label="Animation: a language model weighs candidate next words, picks the most likely one, and attends to earlier words."></figure>
+    </article>
+
+    <article class="role" id="cern">
+      <div class="role-txt rv">
+        <p class="n">02 / 03</p>
+        <div class="org"><span class="tile" style="--k:.86"><img src="assets/brand/cern.png" alt="CERN logo" width="384" height="384"></span><h3>CERN · LHCb experiment</h3></div>
+        <p class="sub">Machine Learning Researcher (PhD) · Geneva &amp; Kraków · Oct 2020 – Mar 2026</p>
+        <p class="hook">Deciding, while the data is still streaming, which particle tracks are real.</p>
+        <p>LHCb produces collisions far faster than they can be stored, so a real-time trigger decides what to keep. I built <b>multi-stage machine-learning selections that run inside that trigger</b>, filtering out <i>ghost</i> tracks: false combinations of detector hits.</p>
+        <p>I also built a tool that predicts when one of the tracking detectors needs recalibrating, and mentored students taking models from notebooks into production code.</p>
+        <ul class="chips"><li>real-time ML</li><li>Python</li><li>C++</li><li>PyTorch</li><li>time series</li></ul>
+      </div>
+      <figure class="role-anim rv" data-anim="tracks" aria-label="Animation: particle tracks leave a collision point and bend in a magnet; ghost tracks fade out and the real ones stay."></figure>
+    </article>
+
+    <article class="role" id="hsbc">
+      <div class="role-txt rv">
+        <p class="n">03 / 03</p>
+        <div class="org"><span class="tile" style="--k:1"><img src="assets/brand/hsbc.svg" alt="HSBC logo" width="170" height="85"></span><h3>HSBC</h3></div>
+        <p class="sub">Compliance Analyst, Risk Analytics · Kraków · Nov 2022 – Aug 2023</p>
+        <p class="hook">Evaluating the models that catch money laundering.</p>
+        <p>Statistical evaluation of anti-money-laundering and fraud-detection models.</p>
+        <p>The work was about evidence: back-testing alert performance, checking thresholds, and documenting results for model governance.</p>
+        <ul class="chips"><li>model validation</li><li>statistics</li><li>AML</li><li>Python</li><li>SQL</li></ul>
+      </div>
+      <figure class="role-anim rv" data-anim="network" aria-label="Animation: a network of accounts with money moving between them; a model highlights alerts and an unusual pattern."></figure>
+    </article>
+  </section>
+
+  <!-- ============ research/ ============ -->
+  <section id="research" class="sec" aria-labelledby="research-h">
+    <header class="sh rv">
+      <p class="prompt"><span class="g">$</span> ls research/<span class="cur"></span></p>
+      <h2 id="research-h">Research &amp; Recognition</h2>
+      <p class="intro">Thesis, publications, a calibration project, and a prize that belongs to the whole LHCb Collaboration.</p>
+    </header>
+    <ol class="bib">
+      <li class="rv"><a href="https://repository.cern/records/8v8hz-fjk31" target="_blank" rel="noopener"><span class="t">thesis · 2026</span><span class="ti">Real-time machine-learning–enhanced reconstruction of long-lived tracks in the LHCb High-Level Trigger, and calibration analysis of the UT detector<span class="ve">PhD, AGH University of Kraków, in collaboration with CERN</span><span class="ve pw">In plain words: teaching the trigger to catch particles that travel a while before decaying.</span></span><span class="go">↗</span></a></li>
+      <li class="rv"><a href="assets/docs/breakthrough-prize-2025.pdf" id="cert-open" target="_blank" rel="noopener"><span class="t">recognition · 2025</span><span class="ti">Breakthrough Prize in Fundamental Physics<span class="ve">Shared across the collaboration.</span></span><span class="go">↗</span></a></li>
+      <li class="rv"><div class="row"><span class="t">project · 2024</span><span class="ti">LSTM time-series forecasting and KL divergence analysis for detector calibration<span class="ve">Upstream Tracker at LHCb. KL divergence to compare each run's noise with a reference, an LSTM to see drift coming. CERN / AGH</span></span><span class="go"></span></div></li>
+      <li class="rv"><div class="row"><span class="t">school · 2023</span><span class="ti">CERN School of Computing<span class="ve">Tartu, Estonia</span></span><span class="go"></span></div></li>
+      <li class="rv"><a href="https://indiaai.gov.in/article/learn-to-code-not-by-reading-books-but-by-coding-sabin-hashmi-project-associate-cern-switzerland" target="_blank" rel="noopener"><span class="t">Q&amp;A · 2022</span><span class="ti">“Learn to code not by reading books, but by coding”<span class="ve">IndiaAI, a Government of India initiative</span></span><span class="go">↗</span></a></li>
+      <li class="rv"><a href="https://www.actaphys.uj.edu.pl/fulltext?series=Sup&amp;vol=15&amp;aid=3-A36" target="_blank" rel="noopener"><span class="t">paper · 2022</span><span class="ti">Second-generation machine-learning-based algorithm for long-lived particle reconstruction in the upgraded LHCb experiment<span class="ve">Acta Physica Polonica B Proc. Suppl. 15, 3-A36</span><span class="ve pw">In plain words: the second version of an algorithm that finds long-lived particles in the upgraded detector.</span></span><span class="go">↗</span></a></li>
+      <li class="rv"><a href="https://www.kaggle.com/sabinhashmi/" target="_blank" rel="noopener"><span class="t">Kaggle · 2020</span><span class="ti">2× Kaggle Expert</span><span class="go">↗</span></a></li>
+    </ol>
+  </section>
+
+  <!-- ============ about.md ============ -->
+  <section id="about" class="sec" aria-labelledby="about-h">
+    <header class="sh rv">
+      <p class="prompt"><span class="g">$</span> cat about.md<span class="cur"></span></p>
+      <h2 id="about-h">About</h2>
+    </header>
+    <div class="about">
+      <figure class="photo rv"><img src="assets/img/sabin.jpg" alt="Portrait of Sabin Hashmi" width="480" height="480" loading="lazy"></figure>
+      <div class="story rv">
+        <p>Physics gave me the habit of asking how we know something. Machine learning gave me better tools to compute, analyse and reach a conclusion.</p>
+        <p>It's a long way from Kerala to Kraków. Physics in Tamil Nadu, data science in Bangalore, then a PhD with LHCb, with risk modelling at HSBC and LLM work at Huawei along the way.</p>
+        <p>The problems kept rhyming: noisy data, tight compute budgets, real consequences. And I've taught the whole way through, from high school science in Bangalore to researchers in Kraków and at CERN.</p>
+        <dl class="facts"><div><dt>based in</dt><dd>Kraków, Poland</dd></div><div><dt>speaks</dt><dd>English · Malayalam, Tamil</dd></div><div><dt>interests</dt><dd>Physics, AI, building things</dd></div></dl>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="rv">
+        <h3 class="h3s">Education</h3>
+        <ul class="edu">
+          <li><span class="y">2020–26</span><div><b>PhD, Particle Physics</b><p>AGH University of Kraków · with CERN / LHCb</p></div><span class="tile" style="--k:.78"><img src="assets/brand/agh.png" alt="AGH University of Kraków logo" loading="lazy"></span></li>
+          <li><span class="y">2019–20</span><div><b>PG Diploma, Data Science &amp; Engineering</b><p>Great Lakes Institute of Management, Bangalore</p></div><span class="tile" style="--k:1"><img src="assets/brand/greatlakes.png" alt="Great Lakes Institute of Management logo" loading="lazy"></span></li>
+          <li><span class="y">2013–18</span><div><b>Integrated MSc, Physics</b><p>Central University of Tamil Nadu</p></div><span class="tile" style="--k:.9"><img src="assets/brand/cutn.png" alt="Central University of Tamil Nadu logo" loading="lazy"></span></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h3 class="h3s">Skills</h3>
+        <div class="skills">
+          <div class="grp"><b>ML &amp; LLMs</b><ul class="chips"><li>PyTorch</li><li>scikit-learn</li><li>ONNX Runtime</li><li>vLLM</li><li>LMCache</li><li>LLM inference</li><li>KV-cache optimisation</li><li>model optimisation</li><li>time-series modelling</li></ul></div>
+          <div class="grp"><b>Programming</b><ul class="chips"><li>Python</li><li>NumPy</li><li>SciPy</li><li>C++</li><li>SQL</li><li>Bash</li><li>Git</li><li>Dart &amp; Flutter</li></ul></div>
+          <div class="grp"><b>Systems</b><ul class="chips"><li>distributed inference</li><li>benchmarking &amp; profiling</li><li>low-latency pipelines</li><li>Linux</li><li>ROOT</li></ul></div>
+          <div class="grp"><b>Cloud &amp; DevOps</b><ul class="chips"><li>Docker</li><li>Podman</li><li>Kubernetes</li><li>Terraform</li><li>AWS</li><li>Azure</li><li>OCI</li><li>NGINX</li><li>CI/CD</li><li>PostgreSQL</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ contact.md ============ -->
+  <section id="contact" class="sec contact" aria-labelledby="contact-h">
+    <header class="sh rv">
+      <p class="prompt"><span class="g">$</span> cat contact.md<span class="cur"></span></p>
+      <h2 id="contact-h">Let's talk.</h2>
+      <p class="intro">Happy to talk about any of this, whether it's research, a collaboration or just a question. Send me an email, or connect on LinkedIn.</p>
+    </header>
+    <div class="mail rv">
+      <a href="mailto:sabinhashmi@gmail.com">sabinhashmi@gmail.com</a>
+      <button class="btn" type="button" data-copy>copy</button>
+    </div>
+    <ul class="links rv">
+      <li><a href="https://linkedin.com/in/sabinhashmi" target="_blank" rel="noopener"><span>LinkedIn</span>in/sabinhashmi ↗</a></li>
+      <li><a href="https://github.com/sabinhashmi" target="_blank" rel="noopener"><span>GitHub</span>sabinhashmi ↗</a></li>
+      <li><a href="https://scholar.google.com/citations?hl=en&amp;user=v4P5j8gAAAAJ" target="_blank" rel="noopener"><span>Scholar</span>Google Scholar ↗</a></li>
+      <li><a href="https://www.kaggle.com/sabinhashmi/" target="_blank" rel="noopener"><span>Kaggle</span>sabinhashmi ↗</a></li>
+      <li><a href="https://orcid.org/0000-0003-2714-2706" target="_blank" rel="noopener"><span>ORCID</span>0000-0003-2714-2706 ↗</a></li>
+      <li><a href="assets/docs/sabin-hashmi-cv.pdf" download><span>CV</span>sabin-hashmi-cv.pdf ↓</a></li>
+    </ul>
+    <footer class="foot"><span>© 2026 Sabin Hashmi</span><span>Kraków, Poland</span></footer>
+  </section>
+</main>
+
+<!-- ============ overlays ============ -->
+<div class="pal" id="pal" hidden>
+  <div class="pal-box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="pal-in" type="text" placeholder="Type to jump anywhere…" autocomplete="off" spellcheck="false" aria-controls="pal-list">
+    <ul id="pal-list" role="listbox"></ul>
+    <p class="pal-foot"><span>↑↓ move</span><span>↵ run</span><span>esc close</span></p>
+  </div>
+</div>
+<dialog class="dlg dlg-help" id="help" aria-label="Keyboard shortcuts">
+  <h3>Shortcuts</h3>
+  <dl><dt><kbd>⌘K</kbd> <kbd>/</kbd></dt><dd>command palette</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>next / previous section</dd><dt><kbd>t</kbd></dt><dd>toggle theme</dd><dt><kbd>e</kbd></dt><dd>copy email</dd><dt><kbd>?</kbd></dt><dd>this help</dd></dl>
+  <form method="dialog" class="row"><button class="btn">close</button></form>
+</dialog>
+<dialog class="dlg" id="cert">
+  <img src="assets/img/breakthrough-certificate.jpg" alt="2025 Breakthrough Prize in Fundamental Physics certificate, awarded to the LHCb Collaboration" width="1200" height="848" loading="lazy">
+  <form method="dialog" class="row"><a class="btn" href="assets/docs/breakthrough-prize-2025.pdf" target="_blank" rel="noopener">open pdf ↗</a><button class="btn">close</button></form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

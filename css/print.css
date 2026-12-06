@@ -1,0 +1,18 @@
+/* Print: the page becomes a clean, single-column CV. */
+@page{margin:16mm 16mm}
+:root,[data-theme=dark]{--bg:#fff;--sf:#fff;--sf2:#fff;--ink:#000;--mu:#333;--fa:#666;--ln:#ccc;--ac:#000;--act:#000;--wash:#fff}
+html,body{background:#fff!important;color:#000;font-size:10.5pt}
+.side,.mbar,.scrim,.crumb,.hero-anim,.hint,.role-anim,.cta,.pal,.dlg,.toast,.skip,.mail .btn,.photo,.tile,.us,.prompt,.foot,.hero::before{display:none!important}
+main{margin:0}
+.sec,.hero{padding:0 0 10pt!important;min-height:0!important;max-width:none}
+.hero-in{margin:0}
+.hero h1{font-size:24pt;margin:0 0 4pt;white-space:normal}.roles{margin:0 0 4pt}.lede{font-size:11pt}.meta{margin-bottom:8pt}
+.stats{margin-top:6pt;background:none}.stats div{padding:6pt 10pt 0 0!important;border-left:0!important}.stats dt{font-size:13pt}.stats dd{font-size:9pt}
+.sh{margin-bottom:6pt}.sh h2,.contact .sh h2{font-size:14pt;letter-spacing:0;border-bottom:1px solid #000;padding-bottom:2pt}.sh .intro{display:none}
+.role{grid-template-columns:1fr!important;padding:6pt 0;break-inside:avoid}.role-txt{position:static}
+.role .n{margin:0 0 2pt}.role h3{font-size:12pt}.role .sub{margin:2pt 0 4pt}.role .hook{font-size:10.5pt;margin:4pt 0}.role p{margin:0 0 4pt}.chips{margin-top:4pt}
+.bib a,.bib .row{padding:5pt 0;margin:0;grid-template-columns:115pt 1fr}.bib .go{display:none}.bib .ti{font-size:10.5pt}
+.about{grid-template-columns:1fr!important;margin-bottom:8pt}.story p,.story p:first-child{font-size:10.5pt}.facts{margin-top:6pt}.cols{gap:12pt}
+.rv,.seq{opacity:1!important;transform:none!important;filter:none!important}
+a{text-decoration:none}.bib a::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}
+.mail a{font-size:14pt}ul.links{margin:0}

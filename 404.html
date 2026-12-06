@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Sabin Hashmi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
+<style>
+  body{min-height:100svh;display:grid;place-items:center;padding:24px}
+  .t{width:min(620px,100%);border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--bg)}
+  .t header{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--ln);background:var(--sf)}
+  .t header i{width:11px;height:11px;border-radius:50%;background:var(--ln)}
+  .t pre{margin:0;padding:22px;font:13.5px/1.9 var(--mono);color:var(--mu);white-space:pre-wrap}
+  .t b{color:var(--ink);font-weight:500}.t a{color:var(--ac)}
+</style>
+</head>
+<body>
+  <div class="t" role="main">
+    <header aria-hidden="true"><i></i><i></i><i></i></header>
+<pre><span class="g">$</span> cat <b id="p">this-page.md</b>
+cat: <span id="p2">this-page.md</span>: No such file or directory
+
+# Probably a link I moved. Sorry.
+
+<span class="g">$</span> ls ~/sabin-hashmi
+index.md  work/  research/  about.md  contact.md
+
+<span class="g">$</span> cd <a href="/">~/sabin-hashmi</a><span class="us" aria-hidden="true"></span></pre>
+  </div>
+  <script>var p=location.pathname.replace(/^\//,'')||'this-page.md';document.getElementById('p').textContent=p;document.getElementById('p2').textContent=p;</script>
+</body>
+</html>
