@@ -8,13 +8,13 @@
   const ease = t => 1 - Math.pow(1 - cl(t, 0, 1), 3);
   const eio = t => { t = cl(t, 0, 1); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   const gauss = () => { let u = 0, v = 0; while (!u) u = R(); while (!v) v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-  const MONO = "'Geist Mono', ui-monospace, monospace", SANS = 'Geist, system-ui, sans-serif';
+  const MONO = "'Geist Mono', ui-monospace, monospace", SANS = 'Archivo, system-ui, sans-serif';
 
   /* ---------- theme colours ---------- */
   const K = {};
   const readK = () => {
     const s = getComputedStyle(document.documentElement);
-    ['bg', 'sf', 'sf2', 'ink', 'mu', 'fa', 'ln', 'ac', 'red', 'amb'].forEach(k => K[k] = s.getPropertyValue('--' + k).trim());
+    ['bg', 'sf', 'sf2', 'ink', 'mu', 'fa', 'ln', 'st', 'ac', 'red', 'amb', 'blu'].forEach(k => K[k] = s.getPropertyValue('--' + k).trim());
   };
   readK();
 
@@ -91,13 +91,16 @@
           ox: gauss(), oy: gauss(), ph: R() * 6.283, d: R() * 900, k: 0,
         }));
         this.x0 = x0; this.mobile = mobile;
+        // on small screens the bands live in the open space above the name
+        const cp = document.querySelector('.hero-copy');
+        this.top = mobile && cp ? Math.max(160, cp.getBoundingClientRect().top - c.cv.getBoundingClientRect().top) : c.H;
       },
       frame(t, now) {
         // adaptive quality: if frames are slow on this device, halve the dot count (at most twice)
         if (this.lt) { const dt = now - this.lt; this.slow = dt > 24 ? (this.slow || 0) + 1 : Math.max(0, (this.slow || 0) - 1); if (this.slow > 40 && P.length > 900 && (this.cuts || 0) < 2) { P = P.filter((_, i) => i % 2 === 0); this.slow = 0; this.cuts = (this.cuts || 0) + 1; } }
         this.lt = now;
         const x = c.x, { W, H } = c, rad = this.mobile ? 0 : 150;
-        const amp = H * (this.mobile ? .1 : .15), gap = H * (this.mobile ? .09 : .125), mid = H * (this.mobile ? .42 : .48);
+        const B = this.mobile ? this.top : H, amp = B * (this.mobile ? .16 : .15), gap = B * (this.mobile ? .15 : .125), mid = B * (this.mobile ? .5 : .48);
         for (const q of P) {
           const p = eio((t - 150 - q.d) / 3000), f = q.tx / W;
           const ty = mid + Math.sin(f * Math.PI * 2.1 + q.b * 1.15 + t * .00017) * amp + (q.b - 1) * gap;
@@ -141,7 +144,7 @@
         const tt = t - t0, vx = bx + 14, vy = (top + bot) / 2, sx = f => bx + 14 + f * (bw - 28);
         const m0 = sx(.36), m1 = sx(.53);
         // stations + magnet
-        x.strokeStyle = K.ln; x.lineWidth = 1;
+        x.strokeStyle = K.st; x.lineWidth = 1;
         st.forEach(s => { const X = sx(s); x.beginPath(); x.moveTo(X, top); x.lineTo(X, bot); x.stroke(); });
         x.fillStyle = K.sf2; x.fillRect(m0, top + 4, m1 - m0, bot - top - 8);
         // labels, placed by priority, never overlapping
@@ -156,7 +159,7 @@
           l = cl(l, bx, bx + bw - w);
           if (placed.some(([a, b]) => l < b + 14 && l + w > a - 14)) return;
           placed.push([l, l + w]); txt(x, label, l, 24, K.mu, 'left', 10.5);
-          x.strokeStyle = K.ln; x.beginPath(); x.moveTo(l + (al === 'l' ? 3 : w / 2), 29); x.lineTo(l + (al === 'l' ? 3 : w / 2), top); x.stroke();
+          x.strokeStyle = K.st; x.beginPath(); x.moveTo(l + (al === 'l' ? 3 : w / 2), 29); x.lineTo(l + (al === 'l' ? 3 : w / 2), top); x.stroke();
         });
         // tracks, clipped to the detector area
         x.save(); x.beginPath(); x.rect(bx, top, bw, bot - top); x.clip();
@@ -166,7 +169,7 @@
           if (r.kind === 'ghost') a = tt > 2500 ? cl(1 - (tt - 2500) / 700, 0, 1) : 1;
           if (r.kind === 'other') a = tt > 2500 ? Math.max(.3, 1 - (tt - 2500) / 900) : 1;
           if (!a) return;
-          x.globalAlpha = a; x.strokeStyle = r.kind === 'keep' ? K.ac : K.fa; x.lineWidth = r.kind === 'keep' ? 2 : 1;
+          x.globalAlpha = a; x.strokeStyle = r.kind === 'keep' ? K.ac : r.kind === 'ghost' ? K.red : K.fa; x.lineWidth = r.kind === 'keep' ? 2 : 1;
           x.setLineDash(r.kind === 'ghost' ? [4, 4] : []);
           x.beginPath(); x.moveTo(vx, vy);
           let Y = vy, X = vx; const sl = Math.tan(r.an) * .5, end = vx + (bx + bw - vx) * pr;
@@ -256,13 +259,13 @@
           const pw = Math.min(340, W - 40), px0 = (W - pw) / 2, rowH = 26, py0 = Math.min(panelY, H - rowH * 3 - 18);
           const ap = ease(u / .06) * (1 - ease((u - .94) / .06));
           x.globalAlpha = ap;
-          rr(x, px0 - 14, py0 - 12, pw + 28, rowH * 3 + 18, 12); x.fillStyle = K.sf; x.fill(); x.strokeStyle = K.ln; x.stroke();
+          rr(x, px0 - 14, py0 - 12, pw + 28, rowH * 3 + 18, 12); x.fillStyle = K.bg; x.fill(); x.strokeStyle = K.ln; x.stroke();
           const lw = Math.min(90, pw * .3), bw = pw - lw - 44;
           C.forEach((w, m) => {
             const y = py0 + m * rowH, g = ease(u / .22) * pr[m];
             txt(x, w, px0, y + 14, m === 0 ? K.ink : K.mu, 'left', 13, SANS, m === 0 ? '500' : '');
-            rr(x, px0 + lw, y + 6, bw, 8, 4); x.fillStyle = K.sf2; x.fill();
-            rr(x, px0 + lw, y + 6, Math.max(1, bw * g), 8, 4); x.fillStyle = m === 0 ? K.ac : K.fa; x.fill();
+            rr(x, px0 + lw, y + 6, bw, 8, 4); x.fillStyle = K.sf; x.fill();
+            rr(x, px0 + lw, y + 6, Math.max(1, bw * g), 8, 4); x.fillStyle = m === 0 ? K.ac : K.st; x.fill();
             txt(x, Math.round(g * 100) + '%', px0 + pw, y + 14, K.mu, 'right', 10.5);
           });
           x.globalAlpha = 1;
@@ -323,7 +326,7 @@
         x.lineWidth = 1;
         E.forEach(([a, b, k]) => {
           const A = N[a], B = N[b], [q, w] = ctrl(A, B, k), g = inG(a, b) ? pin : 0;
-          x.strokeStyle = K.ln; x.beginPath(); x.moveTo(A.x, A.y); x.quadraticCurveTo(q, w, B.x, B.y); x.stroke();
+          x.strokeStyle = K.st; x.globalAlpha = .7; x.beginPath(); x.moveTo(A.x, A.y); x.quadraticCurveTo(q, w, B.x, B.y); x.stroke(); x.globalAlpha = 1;
           if (g) { x.strokeStyle = K.red; x.globalAlpha = g; x.lineWidth = 1.6; x.setLineDash([5, 5]); x.lineDashOffset = -t * .03; x.stroke(); x.setLineDash([]); x.lineWidth = 1; x.globalAlpha = 1; }
         });
         // packets
@@ -344,7 +347,7 @@
         N.forEach((q, i) => {
           if (Math.abs(q.x - sxp) < 24) q.lit = 1; else q.lit *= .95;
           const g = (i === hub || grp.includes(i)) ? pin : 0;
-          x.fillStyle = K.bg; x.strokeStyle = g > .5 ? K.red : q.lit > .2 ? K.ac : K.mu; x.lineWidth = 1 + g * .6 + q.lit * .4;
+          x.fillStyle = K.sf; x.strokeStyle = g > .5 ? K.red : q.lit > .2 ? K.ac : K.mu; x.lineWidth = 1 + g * .6 + q.lit * .4;
           x.beginPath(); x.arc(q.x, q.y, 2.8 + g * (i === hub ? 3.4 : 1.8) + q.lit * 1.2, 0, 7); x.fill(); x.stroke();
         });
         x.lineWidth = 1;
@@ -357,7 +360,7 @@
         // horizontal funnel strip: transactions → alerts → confirmed
         const y0 = c.H - 76, mid = y0 + 30, g1 = W * .36, g2 = W * .7;
         x.strokeStyle = K.ln; x.beginPath(); x.moveTo(0, y0); x.lineTo(W, y0); x.stroke();
-        x.fillStyle = K.sf; x.beginPath(); x.moveTo(16, mid - 14); x.lineTo(g1, mid - 14); x.lineTo(g1, mid - 7); x.lineTo(g2, mid - 7); x.lineTo(g2, mid - 3); x.lineTo(W - 16, mid - 3); x.lineTo(W - 16, mid + 3); x.lineTo(g2, mid + 3); x.lineTo(g2, mid + 7); x.lineTo(g1, mid + 7); x.lineTo(g1, mid + 14); x.lineTo(16, mid + 14); x.closePath(); x.fill();
+        x.fillStyle = K.sf2; x.beginPath(); x.moveTo(16, mid - 14); x.lineTo(g1, mid - 14); x.lineTo(g1, mid - 7); x.lineTo(g2, mid - 7); x.lineTo(g2, mid - 3); x.lineTo(W - 16, mid - 3); x.lineTo(W - 16, mid + 3); x.lineTo(g2, mid + 3); x.lineTo(g2, mid + 7); x.lineTo(g1, mid + 7); x.lineTo(g1, mid + 14); x.lineTo(16, mid + 14); x.closePath(); x.fill();
         [g1, g2].forEach(g => { x.strokeStyle = K.mu; x.beginPath(); x.moveTo(g, mid - 15); x.lineTo(g, mid + 15); x.stroke(); });
         if (!RM && now - lastF > 22) {
           lastF = now; const s = R();
