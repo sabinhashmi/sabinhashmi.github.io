@@ -1,6 +1,6 @@
 # sabinhashmi.github.io
 
-Personal site of **Sabin Hashmi, PhD**: ML scientist, researcher and engineer.
+Personal site of **Sabin Hashmi**: machine learning engineer, trained as a particle physicist at CERN.
 
 Plain HTML, CSS and JavaScript. No framework, no build step, no dependencies, no trackers.
 
